@@ -46,6 +46,7 @@ public class PantallaGestionClientes {
 
             Cliente nuevoCliente = new Cliente(nombre, esEmergente); // Guarda en una sola variable los datos del cliente
             clientes.add(nuevoCliente); // Se añade a la lista el nuevo cliente
+            System.out.println(clientes.size());
         });
 
         root = new VBox(10);
