@@ -1,5 +1,7 @@
 package com.poo.vista;
 
+import com.poo.controlador.ControladorAsistente;
+
 import javafx.application.Platform;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -9,20 +11,23 @@ import javafx.stage.Stage;
 public class PantallaInicio {
     private VBox root;
     private Stage stage;
+    private ControladorAsistente controlador;
 
-    public PantallaInicio(Stage stage) {
+    public PantallaInicio(Stage stage, ControladorAsistente controlador) {
         this.stage = stage;
+        this.controlador = controlador;
+        
         Label mensajeBienvenida = new Label("Bienvenido a Aerochinquihue, elija su rol.");
 
         Button botonAsistente = new Button("Asistente");
         botonAsistente.setOnAction(event -> {
-            PantallaAsistente seleccionAsistente = new PantallaAsistente(stage); // Crea la pantalla
+            PantallaAsistente seleccionAsistente = new PantallaAsistente(stage, controlador); // Crea la pantalla
             stage.getScene().setRoot(seleccionAsistente.getRoot()); // Muestra el contenido de la pantalla creada
         });
 
         Button botonGerente = new Button("Gerente");
         botonGerente.setOnAction(event -> {
-            PantallaGerente seleccionGerente = new PantallaGerente(stage);
+            PantallaGerente seleccionGerente = new PantallaGerente(stage, controlador);
             stage.getScene().setRoot(seleccionGerente.getRoot());
         });
 

@@ -1,5 +1,8 @@
 package com.poo;
 
+import java.util.ArrayList;
+
+import com.poo.controlador.ControladorAsistente;
 import com.poo.vista.PantallaInicio;
 
 import javafx.application.Application;
@@ -11,7 +14,8 @@ public class App extends Application {
     public void start(Stage stage) {
         // Tipo nombreDeLaVariable = new Tipo();
 
-        PantallaInicio inicio = new PantallaInicio(stage); // Llama a la pantalla
+        ControladorAsistente controlador = new ControladorAsistente(new ArrayList<>(), new ArrayList<>());
+        PantallaInicio inicio = new PantallaInicio(stage, controlador);
         Scene scene = new Scene(inicio.getRoot(), 500, 400);
 
         stage.setTitle("AeroChinquihue");

@@ -1,6 +1,8 @@
 
 package com.poo.vista;
 
+import com.poo.controlador.ControladorAsistente;
+
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
@@ -9,15 +11,17 @@ import javafx.stage.Stage;
 public class PantallaConsultarVuelos {
     private VBox root;
     private Stage stage;
+    private ControladorAsistente controlador;
 
-    public PantallaConsultarVuelos(Stage stage){
+    public PantallaConsultarVuelos(Stage stage, ControladorAsistente controlador){
         this.stage = stage;
+        this.controlador = controlador;
 
         Label mensajePrincipal = new Label("Vuelos.");
 
         Button botonRetroceder = new Button("Retroceder");
         botonRetroceder.setOnAction(event -> {
-            PantallaAsistente retroceso = new PantallaAsistente(stage);
+            PantallaAsistente retroceso = new PantallaAsistente(stage, controlador);
             stage.getScene().setRoot(retroceso.getRoot());
         });
 

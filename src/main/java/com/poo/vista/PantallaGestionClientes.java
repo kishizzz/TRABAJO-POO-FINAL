@@ -1,11 +1,7 @@
-
 package com.poo.vista;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import com.poo.controlador.ControladorAsistente;
 import com.poo.modelo.Cliente;
-import com.poo.modelo.Vuelo;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -17,17 +13,17 @@ import javafx.stage.Stage;
 public class PantallaGestionClientes {
     private VBox root;
     private Stage stage;
-    private List<Cliente> clientes;
+    private ControladorAsistente controlador;
 
-    public PantallaGestionClientes(Stage stage){
+    public PantallaGestionClientes(Stage stage, ControladorAsistente controlador){
         this.stage = stage;
-        clientes = new ArrayList<>();
+        this.controlador = controlador;
 
         Label mensajePrincipal = new Label("Gestión de Clientes.");
 
         Button botonRetroceder = new Button("Retroceder");
         botonRetroceder.setOnAction(event -> {
-            PantallaAsistente retroceso = new PantallaAsistente(stage);
+            PantallaAsistente retroceso = new PantallaAsistente(stage, controlador);
             stage.getScene().setRoot(retroceso.getRoot());
         });
 
@@ -45,8 +41,8 @@ public class PantallaGestionClientes {
             System.out.println(esEmergente);
 
             Cliente nuevoCliente = new Cliente(nombre, esEmergente); // Guarda en una sola variable los datos del cliente
-            clientes.add(nuevoCliente); // Se añade a la lista el nuevo cliente
-            System.out.println(clientes.size());
+            controlador.getClientes().add(nuevoCliente); // Se añade a la lista del controlador, que no se borra al cambiar de pantalla
+            System.out.println(controlador.getClientes().size());
         });
 
         root = new VBox(10);
