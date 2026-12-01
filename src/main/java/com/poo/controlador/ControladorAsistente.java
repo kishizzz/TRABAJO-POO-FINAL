@@ -6,9 +6,11 @@ import java.util.List;
 
 import com.poo.modelo.Cliente;
 import com.poo.modelo.Destino;
+import com.poo.modelo.Encomienda;
 import com.poo.modelo.Venta;
 import com.poo.modelo.Vuelo;
 import com.poo.modelo.Reserva;
+
 
 public class ControladorAsistente {
     private List<Vuelo> vuelos;
@@ -33,12 +35,33 @@ public class ControladorAsistente {
         return resultado;
     }
 
-<<<<<<< HEAD
     public double cotizar(Reserva reserva){
     return reserva.calcularPrecio();
-=======
+    }
     public List<Cliente> getClientes() {
         return clientes;
->>>>>>> 936213df0075a82ed22c726c9cb5ec6016b41060
+    }
+
+    public Reserva crearReserva(Cliente cliente, Vuelo vuelo, int cantidadPersonas){
+    if (vuelo.hayDisponibilidad(cantidadPersonas)) {
+        Reserva reserva = new Reserva(LocalDateTime.now(), "Pasaje", cantidadPersonas, vuelo, cliente);
+        vuelo.agregarReserva(reserva);
+        return reserva; 
+
+    }
+    return null;
+    }
+
+    public Reserva crearReservaEncomienda(Cliente cliente, Vuelo vuelo, double pesoKg){
+    if (vuelo.agregarPeso(pesoKg)) {
+        Encomienda encomienda = new Encomienda(pesoKg, LocalDateTime.now());
+        Reserva reserva = new Reserva(LocalDateTime.now(), "Encomienda", 0, vuelo, cliente);
+        reserva.setEncomienda(encomienda);
+        vuelo.agregarReserva(reserva);
+        return reserva;
+
+    }
+    return null;
     }
 }
+
