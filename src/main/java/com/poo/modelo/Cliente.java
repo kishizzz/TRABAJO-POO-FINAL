@@ -18,4 +18,8 @@ public class Cliente {
     public boolean getEsPersonalEmergencia(){
         return this.esPersonalEmergencia; 
     }
+
+    public void setEsPersonalEmergencia(boolean esPersonalEmergencia){
+    this.esPersonalEmergencia = esPersonalEmergencia;
+}
 }

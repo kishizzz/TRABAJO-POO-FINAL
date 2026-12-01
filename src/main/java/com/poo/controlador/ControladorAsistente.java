@@ -74,6 +74,36 @@ public class ControladorAsistente {
             reserva.setVenta(venta);
             reserva.setEstado("Pagada");
         }
+    
+    public void agregarCliente(Cliente cliente){
+        this.clientes.add(cliente);
+    }
+
+    public void eliminarCliente(String nombre){
+    for (int i = 0; i < this.clientes.size(); i++) {
+        if (this.clientes.get(i).getNombre().equals(nombre)) {
+            this.clientes.remove(i);
+            return;
+        }
+    }
+}
+
+    public void modificarCliente(String nombre, boolean esPersonalEmergencia){
+    for (Cliente c : this.clientes) {
+        if (c.getNombre().equals(nombre)) {
+            c.setEsPersonalEmergencia(esPersonalEmergencia);
+        }
+    }
+}
+
+    public void eliminarVuelo(int id){
+    for (int i = 0; i < this.vuelos.size(); i++) {
+        if (this.vuelos.get(i).getId() == id) {
+            this.vuelos.remove(i);
+            return;
+        }
+    }
+}
 
 }
 

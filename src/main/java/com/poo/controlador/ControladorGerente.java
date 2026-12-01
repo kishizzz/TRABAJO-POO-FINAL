@@ -42,4 +42,12 @@ public class ControladorGerente {
         
 
     }
+
+    public void modificarEstadoVuelo(int id, String nuevoEstado){
+    for (Vuelo v : this.vuelos) {
+        if (v.getId() == id) {
+            v.setEstado(nuevoEstado);
+        }
+    }
+}
 }

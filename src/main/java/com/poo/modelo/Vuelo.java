@@ -92,4 +92,8 @@ public class Vuelo {
     this.reservas.add(reserva);
     }
 
+    public void setEstado(String estado){
+    this.estado = estado;
+}
+
 }
