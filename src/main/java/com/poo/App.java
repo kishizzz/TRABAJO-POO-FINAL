@@ -95,8 +95,6 @@ public class App extends Application {
         System.out.println("Vuelos del gerente: " + controladorGerente.verVuelosYDisponibilidad().size());
     }
 
-    //
-
     public static List<Destino> getDestinos() {
         return destinos;
     }
