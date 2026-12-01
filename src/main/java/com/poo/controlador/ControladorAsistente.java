@@ -33,12 +33,15 @@ public class ControladorAsistente {
         return resultado;
     }
 
-<<<<<<< HEAD
     public double cotizar(Reserva reserva){
     return reserva.calcularPrecio();
-=======
-    public List<Cliente> getClientes() {
-        return clientes;
->>>>>>> 936213df0075a82ed22c726c9cb5ec6016b41060
     }
+
+    public List<Cliente> getClientes() {
+    return clientes;
+}
+
+    public List<Vuelo> getVuelos() {
+    return vuelos;
+}
 }
