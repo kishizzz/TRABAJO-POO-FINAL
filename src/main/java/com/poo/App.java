@@ -18,6 +18,8 @@ import com.poo.vista.PantallaInicio;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import java.io.File;
+import com.poo.modelo.Persistencia;
 
 public class App extends Application {
 
@@ -32,17 +34,21 @@ public class App extends Application {
 
     private static ControladorGerente controladorGerente;
     private static ControladorAsistente controladorAsistente;
-
+    
     @Override
     public void start(Stage stage) {
         cargarDatos();
-
-        PantallaInicio inicio = new PantallaInicio(stage, controladorAsistente); // Llama a la pantalla
+        PantallaInicio inicio = new PantallaInicio(stage, controladorAsistente);
         Scene scene = new Scene(inicio.getRoot(), 500, 400);
-
         stage.setTitle("AeroChinquihue");
         stage.setScene(scene);
         stage.show();
+    }
+    
+    @Override
+    public void stop() {
+        Persistencia.guardarVuelos(vuelos);
+        Persistencia.guardarReservas(vuelos);
     }
 
     private void cargarDatos() {
@@ -67,6 +73,10 @@ public class App extends Application {
         aviones.add(new Avion("LET 410 UVP-E20", 19, 1800));
 
         vuelos = new ArrayList<>();
+        File archivoVuelos = new File("vuelos.txt");
+        if (archivoVuelos.exists()) {
+            vuelos = Persistencia.cargarVuelos(destinos, aviones);
+        }else {
         vuelos.add(new Vuelo(1, destinos.get(0), aviones.get(1), "Programado",
                 LocalDateTime.of(2026, 12, 1, 9, 0), LocalDateTime.of(2026, 12, 1, 10, 0), false));
         vuelos.add(new Vuelo(2, destinos.get(1), aviones.get(2), "Programado",
@@ -75,7 +85,7 @@ public class App extends Application {
                 LocalDateTime.of(2026, 12, 1, 9, 0), LocalDateTime.of(2026, 12, 1, 10, 0), false));
         vuelos.add(new Vuelo(4, destinos.get(0), aviones.get(2), "Programado",
                 LocalDateTime.of(2026, 12, 1, 9, 0), LocalDateTime.of(2026, 12, 1, 10, 0), true));
-
+        }
         ventas = new ArrayList<>();
         clientes = new ArrayList<>();
 
@@ -84,6 +94,9 @@ public class App extends Application {
 
         controladorGerente = new ControladorGerente(vuelos, ventas);
         controladorAsistente = new ControladorAsistente(vuelos, ventas, clientes);
+        if (new File("reservas.txt").exists()) {
+            Persistencia.cargarReservas(vuelos, clientes);
+        }
 
         System.out.println("Vuelos cargados: " + vuelos.size());
         for (Vuelo v : vuelos) {
