@@ -7,9 +7,9 @@ import java.util.List;
 import com.poo.modelo.Cliente;
 import com.poo.modelo.Destino;
 import com.poo.modelo.Encomienda;
+import com.poo.modelo.Reserva;
 import com.poo.modelo.Venta;
 import com.poo.modelo.Vuelo;
-import com.poo.modelo.Reserva;
 
 
 public class ControladorAsistente {
@@ -106,4 +106,3 @@ public class ControladorAsistente {
 }
 
 }
-
