@@ -21,7 +21,6 @@ import javafx.stage.Stage;
 
 public class App extends Application {
 
-    // Datos compartidos de la aplicación (accesibles desde las vistas con App.getXxx())
     private static List<Destino> destinos;
     private static List<Avion> aviones;
     private static List<Vuelo> vuelos;
@@ -46,7 +45,6 @@ public class App extends Application {
         stage.show();
     }
 
-    /** Carga los destinos, aviones, vuelos y crea los controladores (antes estaba en Main.java). */
     private void cargarDatos() {
         destinos = new ArrayList<>();
         destinos.add(new Destino("Cochamó", 20000, 5000));
@@ -86,7 +84,6 @@ public class App extends Application {
         controladorGerente = new ControladorGerente(vuelos, ventas);
         controladorAsistente = new ControladorAsistente(vuelos, ventas, clientes);
 
-        // Salida por consola de verificación (opcional, se puede borrar)
         System.out.println("Vuelos cargados: " + vuelos.size());
         for (Vuelo v : vuelos) {
             System.out.println(v.getId() + " - " + v.getDestino().getNombre()
@@ -98,7 +95,7 @@ public class App extends Application {
         System.out.println("Vuelos del gerente: " + controladorGerente.verVuelosYDisponibilidad().size());
     }
 
-    // ===== Getters para que las pantallas puedan usar los datos y controladores =====
+    //
 
     public static List<Destino> getDestinos() {
         return destinos;
