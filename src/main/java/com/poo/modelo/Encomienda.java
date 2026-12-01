@@ -23,4 +23,9 @@ public class Encomienda {
     public double getPrecio(){
         return this.precio; 
     }
+
+    public double calcularPrecio(double precioPorKgEncomienda){
+        this.precio = this.pesoKg * precioPorKgEncomienda;
+        return this.precio;
+    }   
 }

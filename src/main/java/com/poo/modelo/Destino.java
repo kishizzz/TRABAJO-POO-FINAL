@@ -19,8 +19,8 @@ public class Destino {
         return this.precioPasaje; 
     }
 
-    public double getprecioPorKgEncomienda(){
-        return this.precioPorKgEncomienda; 
+    public double getPrecioPorKgEncomienda(){
+    return this.precioPorKgEncomienda; 
     }
     
 }

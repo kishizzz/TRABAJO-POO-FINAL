@@ -3,6 +3,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class Reserva {
     private LocalDateTime fecha; 
     private String estado; 
@@ -66,5 +67,16 @@ public class Reserva {
 
     public void setVenta (Venta venta){
         this.venta = venta; 
+    }
+
+    public double calcularPrecio(){
+    double precio = 0;
+    if (this.tipo.equals("Pasaje")){
+        precio = this.vuelo.getDestino().getPrecioPasaje() * this.cantidadPersonas; 
+    } else {
+        precio = this.encomienda.calcularPrecio(this.vuelo.getDestino().getPrecioPorKgEncomienda()); 
+    }
+
+    return precio;
     }
 }
