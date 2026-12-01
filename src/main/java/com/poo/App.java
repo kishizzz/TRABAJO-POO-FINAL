@@ -1,8 +1,13 @@
 package com.poo;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
 
 import com.poo.controlador.ControladorAsistente;
+import com.poo.modelo.Avion;
+import com.poo.modelo.Destino;
+import com.poo.modelo.Vuelo;
 import com.poo.vista.PantallaInicio;
 
 import javafx.application.Application;

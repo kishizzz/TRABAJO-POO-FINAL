@@ -63,5 +63,9 @@ public class ControladorAsistente {
     }
     return null;
     }
+
+    public List<Vuelo> getVuelos() {
+    return vuelos;
+}
 }
 
