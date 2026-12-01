@@ -77,6 +77,7 @@ public class App extends Application {
                 LocalDateTime.of(2026, 12, 1, 9, 0), LocalDateTime.of(2026, 12, 1, 10, 0), true));
 
         ventas = new ArrayList<>();
+        clientes = new ArrayList<>();
 
         gerente = new Gerente("Nombre del gerente");
         asistente = new Asistente("Nombre del asistente");
