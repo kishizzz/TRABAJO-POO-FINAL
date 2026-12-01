@@ -69,6 +69,10 @@ public class Reserva {
         this.venta = venta; 
     }
 
+    public void setEstado(String estado){
+    this.estado = estado;
+    }
+
     public double calcularPrecio(){
     double precio = 0;
     if (this.tipo.equals("Pasaje")){

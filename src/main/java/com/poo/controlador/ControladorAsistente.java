@@ -67,5 +67,13 @@ public class ControladorAsistente {
     public List<Vuelo> getVuelos() {
     return vuelos;
 }
+
+    public void registrarPago(Reserva reserva, String medioPago){
+            Venta venta = new Venta(this.ventas.size() + 1, LocalDateTime.now(), medioPago, reserva.calcularPrecio());
+            this.ventas.add(venta);
+            reserva.setVenta(venta);
+            reserva.setEstado("Pagada");
+        }
+
 }
 
