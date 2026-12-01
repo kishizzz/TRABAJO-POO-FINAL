@@ -6,6 +6,7 @@ import java.util.List;
 
 import com.poo.controlador.ControladorAsistente;
 import com.poo.modelo.Avion;
+import com.poo.modelo.DatosIniciales;
 import com.poo.modelo.Destino;
 import com.poo.modelo.Vuelo;
 import com.poo.vista.PantallaInicio;
@@ -19,7 +20,10 @@ public class App extends Application {
     public void start(Stage stage) {
         // Tipo nombreDeLaVariable = new Tipo();
 
-        ControladorAsistente controlador = new ControladorAsistente(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+        List<Destino> destinos = DatosIniciales.crearDestinos();
+        List<Avion> aviones = DatosIniciales.crearAviones();
+        List<Vuelo> vuelos = DatosIniciales.crearVuelos(destinos, aviones);
+        ControladorAsistente controlador = new ControladorAsistente(vuelos, new ArrayList<>(), new ArrayList<>());
         PantallaInicio inicio = new PantallaInicio(stage, controlador);
         Scene scene = new Scene(inicio.getRoot(), 500, 400);
 

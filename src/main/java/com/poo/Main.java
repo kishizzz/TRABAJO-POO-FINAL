@@ -11,6 +11,8 @@ import java.time.LocalDateTime;
 import com.poo.modelo.Vuelo;
 import com.poo.modelo.Venta;
 import com.poo.controlador.ControladorAsistente;
+import com.poo.modelo.Persistencia;
+
 
 public class Main{
     public static void main(String[] args) {
@@ -62,5 +64,15 @@ public class Main{
     System.out.println("Vuelos del gerente: " + controladorGerente.verVuelosYDisponibilidad().size());
     System.out.println("Asistente creado: " + (asistente != null));
     System.out.println("Controlador asistente creado: " + (controladorAsistente != null));
+    List<Vuelo> cargados = Persistencia.cargarVuelos(destinos, aviones);
+    System.out.println("Vuelos leidos del archivo: " + cargados.size());
+    Cliente ana = new Cliente("Ana", false);
+    controladorAsistente.crearReserva(ana, vuelos.get(0), 2);
+    Persistencia.guardarReservas(vuelos);
+    List<Cliente> clientesCargados = new ArrayList<>();
+    Persistencia.cargarReservas(cargados, clientesCargados);
+    System.out.println("Reservas del vuelo 1 cargadas: " + cargados.get(0).getReservas().size());
+
 }
+
 }
