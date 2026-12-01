@@ -3,6 +3,7 @@ import java.util.List;
 import java.util.ArrayList;
 import com.poo.modelo.Destino;
 import com.poo.modelo.Gerente;
+import com.poo.modelo.Cliente;
 import com.poo.controlador.ControladorGerente;
 import com.poo.modelo.Asistente;
 import com.poo.modelo.Avion;
@@ -49,13 +50,14 @@ public class Main{
 }
 
     List<Venta> ventas = new ArrayList<>();
+    List<Cliente> clientes = new ArrayList<>();
     System.out.println("Ventas registradas: " + ventas.size());
 
     Gerente gerente = new Gerente("Nombre del gerente");
     Asistente asistente = new Asistente("Nombre del asistente");
 
     ControladorGerente controladorGerente = new ControladorGerente(vuelos, ventas);
-    ControladorAsistente controladorAsistente = new ControladorAsistente(vuelos, ventas);
+    ControladorAsistente controladorAsistente = new ControladorAsistente(vuelos, ventas, clientes);
 
     System.out.println("Vuelos del gerente: " + controladorGerente.verVuelosYDisponibilidad().size());
     System.out.println("Asistente creado: " + (asistente != null));

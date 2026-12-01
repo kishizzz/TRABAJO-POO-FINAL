@@ -14,7 +14,7 @@ public class App extends Application {
     public void start(Stage stage) {
         // Tipo nombreDeLaVariable = new Tipo();
 
-        ControladorAsistente controlador = new ControladorAsistente(new ArrayList<>(), new ArrayList<>());
+        ControladorAsistente controlador = new ControladorAsistente(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
         PantallaInicio inicio = new PantallaInicio(stage, controlador);
         Scene scene = new Scene(inicio.getRoot(), 500, 400);
 
