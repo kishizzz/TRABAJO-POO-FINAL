@@ -27,8 +27,8 @@ public class PantallaGestionClientes {
             stage.getScene().setRoot(retroceso.getRoot());
         });
 
-        Label nombreLabel = new Label("Nombre");
-        TextField ingresaNombre = new TextField();
+        Label nombreLabel = new Label("Nombre"); // Ingresa texto
+        TextField ingresaNombre = new TextField(); // Campo para texto
         CheckBox checkEmergencia = new CheckBox("Emergencia"); // Una casilla para confirmar, basicamente para boolean
 
         Button botonAgregar = new Button("Agregar cliente");
@@ -47,6 +47,7 @@ public class PantallaGestionClientes {
 
         root = new VBox(10);
         root.getChildren().addAll(mensajePrincipal, nombreLabel, ingresaNombre, checkEmergencia, botonAgregar, botonRetroceder);
+        // Es como un constructor, se incluye todas las variables incluyendo: botones, checks, texto. Todo lo que aparecera en pantalla
     }
 
     public VBox getRoot(){
