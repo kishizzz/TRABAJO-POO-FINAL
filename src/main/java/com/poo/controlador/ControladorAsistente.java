@@ -7,6 +7,7 @@ import java.util.List;
 import com.poo.modelo.Destino;
 import com.poo.modelo.Venta;
 import com.poo.modelo.Vuelo;
+import com.poo.modelo.Reserva;
 
 public class ControladorAsistente {
     private List<Vuelo> vuelos;
@@ -27,5 +28,9 @@ public class ControladorAsistente {
         }
 
         return resultado;
+    }
+
+    public double cotizar(Reserva reserva){
+    return reserva.calcularPrecio();
     }
 }
