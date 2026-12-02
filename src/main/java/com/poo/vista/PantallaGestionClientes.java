@@ -65,6 +65,15 @@ public class PantallaGestionClientes {
             
         });
 
+        Button botonModificar = new Button("Aplicar emergencia al seleccionado");
+        botonModificar.setOnAction(event -> {
+            Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
+            if (seleccionado != null) {
+                controlador.modificarCliente(seleccionado.getNombre(), checkEmergencia.isSelected());
+                tablaClientes.getItems().setAll(controlador.getClientes());
+            }
+        });
+
         Button botonRetroceder = new Button("Retroceder");
         botonRetroceder.setOnAction(event -> {
             PantallaAsistente retroceso = new PantallaAsistente(stage, controlador);
@@ -73,7 +82,7 @@ public class PantallaGestionClientes {
         
         root = new VBox(10);
         root.getChildren().addAll(mensajePrincipal, nombreLabel, ingresaNombre,
-            checkEmergencia, botonAgregar, tablaClientes, botonEliminar, botonRetroceder);
+            checkEmergencia, botonAgregar, tablaClientes, botonEliminar, botonModificar, botonRetroceder);
         // Es como un constructor, se incluye todas las variables incluyendo: botones, checks, texto. 
         // Todo lo que aparecera en pantalla
     }
