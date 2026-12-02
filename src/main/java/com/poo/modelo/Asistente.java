@@ -1,4 +1,4 @@
-package com.poo.modelo;
+package com.poo.modelo; // Hecho por Krishna Gallardo, Alonso González, Samuel Dorta y Alex Almonacid
 public class Asistente {
     private String nombre; 
 

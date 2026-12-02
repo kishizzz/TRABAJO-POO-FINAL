@@ -1,4 +1,4 @@
-package com.poo.vista;
+package com.poo.vista; // Hecho por Krishna Gallardo, Alonso González, Samuel Dorta y Alex Almonacid
 
 import java.time.DateTimeException;
 import java.time.LocalDateTime;

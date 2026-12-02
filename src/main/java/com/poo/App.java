@@ -1,4 +1,4 @@
-package com.poo;
+package com.poo; // Hecho por Krishna Gallardo, Alonso González, Samuel Dorta y Alex Almonacid
 
 import java.io.File;
 import java.time.LocalDateTime;

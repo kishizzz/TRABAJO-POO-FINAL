@@ -1,4 +1,4 @@
-package com.poo.controlador;
+package com.poo.controlador; // Hecho por Krishna Gallardo, Alonso González, Samuel Dorta y Alex Almonacid
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

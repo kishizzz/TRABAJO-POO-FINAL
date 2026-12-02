@@ -1,4 +1,4 @@
-package com.poo.modelo;
+package com.poo.modelo; // Hecho por Krishna Gallardo, Alonso González, Samuel Dorta y Alex Almonacid
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.poo.vista;
+package com.poo.vista; // Hecho por Krishna Gallardo, Alonso González, Samuel Dorta y Alex Almonacid
 
 import com.poo.controlador.ControladorAsistente;
 
