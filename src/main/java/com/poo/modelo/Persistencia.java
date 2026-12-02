@@ -69,7 +69,7 @@ public static List<Vuelo> cargarVuelos(List<Destino> destinos, List<Avion> avion
                     + r.getEstado() + ";"
                     + r.getTipo() + ";"
                     + r.getCantidadPersonas() + ";"
-                    + ";"
+                    + r.getDescuento() + ";"
                     + v.getId() + ";"
                     + r.getCliente().getNombre();
 
@@ -97,6 +97,13 @@ public static List<Vuelo> cargarVuelos(List<Destino> destinos, List<Avion> avion
                 String estado = partes[1];
                 String tipo = partes[2];
                 int cantidadPersonas = Integer.parseInt(partes[3]);
+
+                double descuento = 0;
+
+                if (!partes[4].isEmpty()) {
+                descuento = Double.parseDouble(partes[4]);
+                }
+
                 int idVuelo = Integer.parseInt(partes[5]);
                 String nombreCliente = partes[6];
                 Vuelo vuelo = null;
@@ -118,6 +125,7 @@ public static List<Vuelo> cargarVuelos(List<Destino> destinos, List<Avion> avion
                 if (vuelo != null) {
                     Reserva reserva = new Reserva(fecha, tipo, cantidadPersonas, vuelo, cliente);
                     reserva.setEstado(estado);
+                    reserva.setDescuento(descuento);
                     if (!partes[7].isEmpty()) {
                         double pesoKg = Double.parseDouble(partes[7]);
                         LocalDateTime fechaEntrega = LocalDateTime.parse(partes[8]);

@@ -1,2 +1,2 @@
-2026-12-02T09:47:02.156135100;Pagada;Pasaje;1;;1;krishna ;;
-2026-12-02T09:47:18.304347;pendiente;Pasaje;1;;1;krishna ;;
+2026-12-02T09:47:02.156135100;Pagada;Pasaje;1;0.0;1;krishna ;;
+2026-12-02T09:47:18.304347;pendiente;Pasaje;1;0.0;1;krishna ;;

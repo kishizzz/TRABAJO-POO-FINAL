@@ -42,26 +42,39 @@ public class ControladorAsistente {
         return clientes;
     }
 
-    public Reserva crearReserva(Cliente cliente, Vuelo vuelo, int cantidadPersonas){
+    public Reserva crearReserva(Cliente cliente, Vuelo vuelo,
+        int cantidadPersonas, boolean exencionEmergencia){
+
     if (vuelo.hayDisponibilidad(cantidadPersonas)) {
-        Reserva reserva = new Reserva(LocalDateTime.now(), "Pasaje", cantidadPersonas, vuelo, cliente);
-        vuelo.agregarReserva(reserva);
-        return reserva; 
+        Reserva reserva = new Reserva(LocalDateTime.now(),
+                "Pasaje", cantidadPersonas, vuelo, cliente);
 
-    }
-    return null;
-    }
+        if (cliente.getEsPersonalEmergencia() && exencionEmergencia
+                && cantidadPersonas == 1) {
+            reserva.setDescuento(1.0);
+        } else if (contarVuelosRealizados(cliente) > 10) {
+            reserva.setDescuento(0.10);
+        }
 
-    public Reserva crearReservaEncomienda(Cliente cliente, Vuelo vuelo, double pesoKg){
-    if (vuelo.agregarPeso(pesoKg)) {
-        Encomienda encomienda = new Encomienda(pesoKg, LocalDateTime.now());
-        Reserva reserva = new Reserva(LocalDateTime.now(), "Encomienda", 0, vuelo, cliente);
-        reserva.setEncomienda(encomienda);
         vuelo.agregarReserva(reserva);
         return reserva;
-
     }
+
     return null;
+}
+
+    public Reserva crearReservaEncomienda(Cliente cliente, Vuelo vuelo, double pesoKg){
+        if (vuelo.agregarPeso(pesoKg)) {
+            Encomienda encomienda = new Encomienda(pesoKg, vuelo.getFechaLlegada());
+            Reserva reserva = new Reserva(LocalDateTime.now(), "Encomienda", 0, vuelo, cliente);
+            reserva.setEncomienda(encomienda);
+            if (contarVuelosRealizados(cliente) > 10) {
+                reserva.setDescuento(0.10);
+            }
+            vuelo.agregarReserva(reserva);
+            return reserva;
+        }
+        return null;
     }
 
     public List<Vuelo> getVuelos() {
@@ -102,7 +115,30 @@ public class ControladorAsistente {
             this.vuelos.remove(i);
             return;
         }
+        }
     }
-}
 
+    public int contarVuelosRealizados(Cliente cliente){
+    int total = 0;
+
+    for (Vuelo v : this.vuelos) {
+        if (v.getEstado().equals("Realizado")) {
+            boolean viajo = false;
+
+            for (Reserva r : v.getReservas()) {
+                if (r.getCliente().getNombre().equals(cliente.getNombre())
+                        && r.getTipo().equals("Pasaje")
+                        && r.getEstado().equals("Pagada")) {
+                    viajo = true;
+                }
+            }
+
+            if (viajo) {
+                total++;
+            }
+        }
+    }
+
+    return total;
+}
 }

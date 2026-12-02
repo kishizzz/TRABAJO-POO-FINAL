@@ -14,6 +14,8 @@ public class Reserva {
     private Cliente cliente;
     private Encomienda encomienda;
     private Venta venta;
+    private double descuento;
+    
 
     public Reserva(LocalDateTime fecha, String tipo, int cantidadPersonas, Vuelo vuelo, Cliente cliente) {
         this.fecha = fecha; 
@@ -73,6 +75,14 @@ public class Reserva {
     this.estado = estado;
     }
 
+    public double getDescuento(){
+        return this.descuento;
+    }
+
+    public void setDescuento(double descuento){
+        this.descuento = descuento;
+    }
+
     public double calcularPrecio(){
     double precio = 0;
     if (this.tipo.equals("Pasaje")){
@@ -81,7 +91,7 @@ public class Reserva {
         precio = this.encomienda.calcularPrecio(this.vuelo.getDestino().getPrecioPorKgEncomienda()); 
     }
 
-    return precio;
+    return precio * (1 - this.descuento);
     }
 
     // Datos que se muestran en la tabla de reservas.
