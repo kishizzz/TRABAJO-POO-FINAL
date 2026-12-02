@@ -1,16 +1,17 @@
 
 package com.poo.vista;
 
+import java.util.List;
+
+import com.poo.App;
 import com.poo.controlador.ControladorAsistente;
+import com.poo.modelo.Vuelo;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import com.poo.App;
-import com.poo.modelo.Vuelo;
-import java.util.List;
-import javafx.scene.control.TextArea;
 
 public class PantallaConsultarVuelos {
     private VBox root;
@@ -22,7 +23,7 @@ public class PantallaConsultarVuelos {
         this.controlador = controlador;
 
         Label mensajePrincipal = new Label("Vuelos.");
-        Button botonConsultar = new Button("Ver vuelos a Cochamó"); //boton de prueba, destino fijo, pedirle a alonso q lo cambie 
+        Button botonConsultar = new Button("Ver vuelos"); //boton de prueba, destino fijo, pedirle a alonso q lo cambie 
         TextArea areaResultado = new TextArea();
         areaResultado.setEditable(false);
 
@@ -35,7 +36,7 @@ public class PantallaConsultarVuelos {
         root = new VBox(10);
         root.getChildren().addAll(mensajePrincipal, botonConsultar, areaResultado, botonRetroceder);
         botonConsultar.setOnAction(event -> {
-            List<Vuelo> encontrados = controlador.consultarDisponibilidad(App.getDestinos().get(0), null);
+            List<Vuelo> encontrados = App.getVuelos();
             String texto = "";
             for (Vuelo v : encontrados) {
                 texto = texto + v.getId() + " - " + v.getDestino().getNombre()
