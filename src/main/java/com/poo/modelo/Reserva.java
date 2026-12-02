@@ -83,4 +83,24 @@ public class Reserva {
 
     return precio;
     }
+
+    // Datos que se muestran en la tabla de reservas.
+    public String getVueloMostrar(){
+        return this.vuelo.getId() + " - " + this.vuelo.getDestino().getNombre();
+    }
+
+    public String getNombreCliente(){
+        return this.cliente.getNombre();
+    }
+
+    public String getCantidadMostrar(){
+        if (this.encomienda != null) {
+            return this.encomienda.getPesoKg() + " kg";
+        }
+        return "" + this.cantidadPersonas;
+    }
+
+    public double getPrecio(){
+        return calcularPrecio();
+    }
 }
