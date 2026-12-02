@@ -18,6 +18,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.scene.control.CheckBox;
 
 public class PantallaGestionReservas {
     private VBox root;
@@ -46,6 +47,7 @@ public class PantallaGestionReservas {
         comboTipo.setValue("Pasaje");
 
         ComboBox<Double> comboCantidad = new ComboBox<>();
+        CheckBox checkEmergencia = new CheckBox("Eximir pago por estado de emergencia");
 
         comboVuelo.setOnAction(event -> {
             cargarCantidades(comboVuelo, comboTipo, comboCantidad);
@@ -74,10 +76,11 @@ public class PantallaGestionReservas {
             Reserva reserva;
 
             if ("Pasaje".equals(comboTipo.getValue())) {
-                double personas = cantidad;
-                reserva = controlador.crearReserva(cliente, vuelo, (int) personas);
+            double personas = cantidad;
+
+            reserva = controlador.crearReserva(cliente, vuelo, (int) personas, checkEmergencia.isSelected());
             } else {
-                reserva = controlador.crearReservaEncomienda(cliente, vuelo, cantidad);
+            reserva = controlador.crearReservaEncomienda(cliente, vuelo, cantidad);
             }
 
             if (reserva == null) {
@@ -148,7 +151,7 @@ public class PantallaGestionReservas {
         HBox filaPago = new HBox(10, comboPago, botonPagar);
         root = new VBox(5);
         root.getChildren().addAll(mensajePrincipal, filaCliente, filaVuelo, filaTipo,
-                filaCantidad, botonCrear, mensajeEstado, tablaReservas, filaPago, botonRetroceder);
+                filaCantidad, checkEmergencia, botonCrear, mensajeEstado, tablaReservas, filaPago, botonRetroceder);
     }
 
     private Vuelo buscarVuelo(String seleccionado) {
@@ -175,7 +178,7 @@ public class PantallaGestionReservas {
                     }
                 }
             } else {
-                for (double peso = 0.5; peso < vuelo.calcularCapacidadRestante(); peso += 0.5) {
+                for (double peso = 0.5; peso <= vuelo.calcularCapacidadRestante(); peso += 0.5) {
                     cantidades.add(peso);
                 }
             }

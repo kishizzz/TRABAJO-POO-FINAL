@@ -9,6 +9,28 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class Persistencia {
+    public static void guardarClientes(List<Cliente> clientes){
+        try (PrintWriter escritor = new PrintWriter(new FileWriter("clientes.txt"))) {
+            for (Cliente c : clientes) {
+                escritor.println(c.getNombre() + ";" + c.getEsPersonalEmergencia());
+            }
+        } catch (IOException e) {
+            System.out.println("Error al guardar clientes: " + e.getMessage());
+        }
+    }
+    public static List<Cliente> cargarClientes(){
+        List<Cliente> clientes = new ArrayList<>();
+        try (BufferedReader lector = new BufferedReader(new FileReader("clientes.txt"))) {
+            String linea;
+            while ((linea = lector.readLine()) != null) {
+                String[] partes = linea.split(";");
+                clientes.add(new Cliente(partes[0], Boolean.parseBoolean(partes[1])));
+            }
+        } catch (IOException e) {
+            System.out.println("Error al cargar clientes: " + e.getMessage());
+        }
+        return clientes;
+    }
     public static void guardarVuelos(List<Vuelo> vuelos){
         try (PrintWriter escritor = new PrintWriter(new FileWriter("vuelos.txt"))) {
             for (Vuelo v : vuelos) {
@@ -69,7 +91,7 @@ public static List<Vuelo> cargarVuelos(List<Destino> destinos, List<Avion> avion
                     + r.getEstado() + ";"
                     + r.getTipo() + ";"
                     + r.getCantidadPersonas() + ";"
-                    + ";"
+                    + r.getDescuento() + ";"
                     + v.getId() + ";"
                     + r.getCliente().getNombre();
 
@@ -97,6 +119,13 @@ public static List<Vuelo> cargarVuelos(List<Destino> destinos, List<Avion> avion
                 String estado = partes[1];
                 String tipo = partes[2];
                 int cantidadPersonas = Integer.parseInt(partes[3]);
+
+                double descuento = 0;
+
+                if (!partes[4].isEmpty()) {
+                descuento = Double.parseDouble(partes[4]);
+                }
+
                 int idVuelo = Integer.parseInt(partes[5]);
                 String nombreCliente = partes[6];
                 Vuelo vuelo = null;
@@ -118,12 +147,14 @@ public static List<Vuelo> cargarVuelos(List<Destino> destinos, List<Avion> avion
                 if (vuelo != null) {
                     Reserva reserva = new Reserva(fecha, tipo, cantidadPersonas, vuelo, cliente);
                     reserva.setEstado(estado);
+                    reserva.setDescuento(descuento);
                     if (!partes[7].isEmpty()) {
                         double pesoKg = Double.parseDouble(partes[7]);
                         LocalDateTime fechaEntrega = LocalDateTime.parse(partes[8]);
                         Encomienda encomienda = new Encomienda(pesoKg, fechaEntrega);
                         encomienda.calcularPrecio(vuelo.getDestino().getPrecioPorKgEncomienda());
                         reserva.setEncomienda(encomienda);
+                        vuelo.agregarPeso(pesoKg);
                     }
                     vuelo.agregarReserva(reserva);
                 }
@@ -132,6 +163,37 @@ public static List<Vuelo> cargarVuelos(List<Destino> destinos, List<Avion> avion
                 System.out.println("Error al cargar reservas: " + e.getMessage());
             }
 
+    }
+
+    public static void guardarVentas(List<Venta> ventas){
+        try (PrintWriter escritor = new PrintWriter(new FileWriter("ventas.txt"))) {
+            for (Venta v : ventas) {
+                escritor.println(v.getId() + ";"
+                + v.getFecha() + ";"
+                + v.getMedioPago() + ";"
+                + v.getMonto());
+            }
+        } catch (IOException e) {
+            System.out.println("Error al guardar ventas: " + e.getMessage());
+        }
+    }
+    
+    public static List<Venta> cargarVentas(){
+        List<Venta> ventas = new ArrayList<>();
+        try (BufferedReader lector = new BufferedReader(new FileReader("ventas.txt"))) {
+            String linea;
+            while ((linea = lector.readLine()) != null) {
+                String[] partes = linea.split(";");
+                int id = Integer.parseInt(partes[0]);
+                LocalDateTime fecha = LocalDateTime.parse(partes[1]);
+                String medioPago = partes[2];
+                double monto = Double.parseDouble(partes[3]);
+                ventas.add(new Venta(id, fecha, medioPago, monto));
+            }
+        } catch (IOException e) {
+            System.out.println("Error al cargar ventas: " + e.getMessage());
+        }
+        return ventas;
     }
 
 

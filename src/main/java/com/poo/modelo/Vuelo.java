@@ -77,7 +77,7 @@ public class Vuelo {
     }
 
     public boolean agregarPeso(double kg){
-        if ( kg < this.calcularCapacidadRestante()) {
+        if ( kg <= this.calcularCapacidadRestante()) {
             this.pesoAcumulado = this.pesoAcumulado + kg; 
             return true; 
         }

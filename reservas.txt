@@ -1,1 +1,3 @@
-2026-12-01T23:45:47.703242400;pendiente;Encomienda;0;;1;vxcvcxvcx;1.5;2026-12-01T23:45:47.702705100
+2026-12-02T09:47:02.156135100;Pagada;Pasaje;1;0.0;1;krishna ;;
+2026-12-02T09:47:18.304347;pendiente;Pasaje;1;0.0;1;krishna ;;
+2026-12-02T15:39:09.584202100;pendiente;Pasaje;1;0.0;1;prueba;;

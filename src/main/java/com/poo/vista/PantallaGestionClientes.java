@@ -2,6 +2,7 @@ package com.poo.vista;
 
 import com.poo.controlador.ControladorAsistente;
 import com.poo.modelo.Cliente;
+import com.poo.modelo.Persistencia;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -51,20 +52,42 @@ public class PantallaGestionClientes {
             controlador.getClientes().add(nuevoCliente); // Se añade a la lista del controlador, que no se borra al cambiar de pantalla
             System.out.println(controlador.getClientes().size());
 
+            Persistencia.guardarClientes(controlador.getClientes()); // <-- NUEVA (movida aquí)
+
             tablaClientes.getItems().setAll(controlador.getClientes());
         });
 
         tablaClientes.getItems().setAll(controlador.getClientes());
+        Button botonEliminar = new Button("Eliminar cliente seleccionado");
+        botonEliminar.setOnAction(event -> {
+            Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
+            if (seleccionado != null) {
+                controlador.eliminarCliente(seleccionado.getNombre());
+                Persistencia.guardarClientes(controlador.getClientes()); // <-- NUEVA
+                tablaClientes.getItems().setAll(controlador.getClientes());
+            }
+            
+        });
+
+        Button botonModificar = new Button("Aplicar emergencia al seleccionado");
+        botonModificar.setOnAction(event -> {
+            Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
+            if (seleccionado != null) {
+                controlador.modificarCliente(seleccionado.getNombre(), checkEmergencia.isSelected());
+                Persistencia.guardarClientes(controlador.getClientes()); // <-- NUEVA
+                tablaClientes.getItems().setAll(controlador.getClientes());
+            }
+        });
 
         Button botonRetroceder = new Button("Retroceder");
         botonRetroceder.setOnAction(event -> {
             PantallaAsistente retroceso = new PantallaAsistente(stage, controlador);
             stage.getScene().setRoot(retroceso.getRoot());
         });
-
+        
         root = new VBox(10);
-        root.getChildren().addAll(mensajePrincipal, nombreLabel, ingresaNombre, 
-            checkEmergencia, botonAgregar, tablaClientes, botonRetroceder);
+        root.getChildren().addAll(mensajePrincipal, nombreLabel, ingresaNombre,
+            checkEmergencia, botonAgregar, tablaClientes, botonEliminar, botonModificar, botonRetroceder);
         // Es como un constructor, se incluye todas las variables incluyendo: botones, checks, texto. 
         // Todo lo que aparecera en pantalla
     }
