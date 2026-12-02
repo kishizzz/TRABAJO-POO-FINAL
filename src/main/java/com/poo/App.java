@@ -44,11 +44,12 @@ public class App extends Application {
         stage.setScene(scene);
         stage.show();
     }
-    
+
     @Override
     public void stop() {
         Persistencia.guardarVuelos(vuelos);
         Persistencia.guardarReservas(vuelos);
+        Persistencia.guardarVentas(ventas);
     }
 
     private void cargarDatos() {
@@ -86,7 +87,12 @@ public class App extends Application {
         vuelos.add(new Vuelo(4, destinos.get(0), aviones.get(2), "Programado",
                 LocalDateTime.of(2026, 12, 1, 9, 0), LocalDateTime.of(2026, 12, 1, 10, 0), true));
         }
-        ventas = new ArrayList<>();
+        
+        if (new File("ventas.txt").exists()) {
+            ventas = Persistencia.cargarVentas();
+        } else {
+            ventas = new ArrayList<>();
+        }
         clientes = new ArrayList<>();
 
         gerente = new Gerente("Nombre del gerente");

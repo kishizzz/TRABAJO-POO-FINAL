@@ -134,5 +134,36 @@ public static List<Vuelo> cargarVuelos(List<Destino> destinos, List<Avion> avion
 
     }
 
+    public static void guardarVentas(List<Venta> ventas){
+        try (PrintWriter escritor = new PrintWriter(new FileWriter("ventas.txt"))) {
+            for (Venta v : ventas) {
+                escritor.println(v.getId() + ";"
+                + v.getFecha() + ";"
+                + v.getMedioPago() + ";"
+                + v.getMonto());
+            }
+        } catch (IOException e) {
+            System.out.println("Error al guardar ventas: " + e.getMessage());
+        }
+    }
+    
+    public static List<Venta> cargarVentas(){
+        List<Venta> ventas = new ArrayList<>();
+        try (BufferedReader lector = new BufferedReader(new FileReader("ventas.txt"))) {
+            String linea;
+            while ((linea = lector.readLine()) != null) {
+                String[] partes = linea.split(";");
+                int id = Integer.parseInt(partes[0]);
+                LocalDateTime fecha = LocalDateTime.parse(partes[1]);
+                String medioPago = partes[2];
+                double monto = Double.parseDouble(partes[3]);
+                ventas.add(new Venta(id, fecha, medioPago, monto));
+            }
+        } catch (IOException e) {
+            System.out.println("Error al cargar ventas: " + e.getMessage());
+        }
+        return ventas;
+    }
+
 
 }
