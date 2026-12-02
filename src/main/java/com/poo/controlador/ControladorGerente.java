@@ -3,8 +3,6 @@ package com.poo.controlador;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
 
 import com.poo.modelo.Avion;
 import com.poo.modelo.Destino;

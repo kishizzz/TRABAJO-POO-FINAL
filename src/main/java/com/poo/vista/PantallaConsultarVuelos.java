@@ -23,7 +23,6 @@ public class PantallaConsultarVuelos {
         this.controlador = controlador;
 
         Label mensajePrincipal = new Label("Vuelos.");
-        Button botonConsultar = new Button("Ver vuelos"); //boton de prueba, destino fijo, pedirle a alonso q lo cambie 
         TextArea areaResultado = new TextArea();
         areaResultado.setEditable(false);
 
@@ -32,11 +31,7 @@ public class PantallaConsultarVuelos {
             PantallaAsistente retroceso = new PantallaAsistente(stage, controlador);
             stage.getScene().setRoot(retroceso.getRoot());
         });
-
-        root = new VBox(10);
-        root.getChildren().addAll(mensajePrincipal, botonConsultar, areaResultado, botonRetroceder);
-        botonConsultar.setOnAction(event -> {
-            List<Vuelo> encontrados = App.getVuelos();
+        List<Vuelo> encontrados = App.getVuelos();
             String texto = "";
             for (Vuelo v : encontrados) {
                 texto = texto + v.getId() + " - " + v.getDestino().getNombre()
@@ -44,7 +39,9 @@ public class PantallaConsultarVuelos {
                 + " - " + v.getFechaSalida() + "\n";
             }
             areaResultado.setText(texto);
-        });
+        root = new VBox(10);
+        root.getChildren().addAll(mensajePrincipal, areaResultado, botonRetroceder);
+        
     }
 
     public VBox getRoot(){

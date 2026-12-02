@@ -17,8 +17,8 @@ public class PantallaVuelosAviones {
         this.stage = stage;
         this.controlador = controlador;
 
-        Label mensajePrincipal = new Label("Gestión de vuelos.");
-
+        Label mensajePrincipal = new Label("Gestión de destinos y aviones");
+        
         Button botonRetroceder = new Button("Retroceder");
         botonRetroceder.setOnAction(event -> {
             PantallaGerente retroceso = new PantallaGerente(stage, controlador);
