@@ -10,6 +10,8 @@ import com.poo.modelo.Encomienda;
 import com.poo.modelo.Reserva;
 import com.poo.modelo.Venta;
 import com.poo.modelo.Vuelo;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 
 public class ControladorAsistente {
@@ -32,6 +34,20 @@ public class ControladorAsistente {
             }
         }
 
+        return resultado;
+    }
+    
+    public List<Vuelo> consultarPorFechaYHorario(LocalDate fecha, LocalTime desde, LocalTime hasta){
+        List<Vuelo> resultado = new ArrayList<>();
+        for (Vuelo v : this.vuelos) {
+            LocalDateTime salida = v.getFechaSalida();
+            if (salida.toLocalDate().equals(fecha)) {
+                LocalTime hora = salida.toLocalTime();
+                if (!hora.isBefore(desde) && !hora.isAfter(hasta)) {
+                    resultado.add(v);
+                }
+            }
+        }
         return resultado;
     }
 
