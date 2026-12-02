@@ -1,5 +1,6 @@
 package com.poo;
 
+import java.io.File;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +12,7 @@ import com.poo.modelo.Avion;
 import com.poo.modelo.Cliente;
 import com.poo.modelo.Destino;
 import com.poo.modelo.Gerente;
+import com.poo.modelo.Persistencia;
 import com.poo.modelo.Venta;
 import com.poo.modelo.Vuelo;
 import com.poo.vista.PantallaInicio;
@@ -18,8 +20,6 @@ import com.poo.vista.PantallaInicio;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import java.io.File;
-import com.poo.modelo.Persistencia;
 
 public class App extends Application {
 
@@ -50,6 +50,7 @@ public class App extends Application {
         Persistencia.guardarVuelos(vuelos);
         Persistencia.guardarReservas(vuelos);
         Persistencia.guardarVentas(ventas);
+        Persistencia.guardarClientes(clientes); 
     }
 
     private void cargarDatos() {
@@ -93,7 +94,11 @@ public class App extends Application {
         } else {
             ventas = new ArrayList<>();
         }
+
         clientes = new ArrayList<>();
+        if (new File("clientes.txt").exists()) {                
+            clientes.addAll(Persistencia.cargarClientes());     
+        }                                                     
 
         gerente = new Gerente("Nombre del gerente");
         asistente = new Asistente("Nombre del asistente");

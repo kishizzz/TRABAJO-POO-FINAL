@@ -9,6 +9,28 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class Persistencia {
+    public static void guardarClientes(List<Cliente> clientes){
+        try (PrintWriter escritor = new PrintWriter(new FileWriter("clientes.txt"))) {
+            for (Cliente c : clientes) {
+                escritor.println(c.getNombre() + ";" + c.getEsPersonalEmergencia());
+            }
+        } catch (IOException e) {
+            System.out.println("Error al guardar clientes: " + e.getMessage());
+        }
+    }
+    public static List<Cliente> cargarClientes(){
+        List<Cliente> clientes = new ArrayList<>();
+        try (BufferedReader lector = new BufferedReader(new FileReader("clientes.txt"))) {
+            String linea;
+            while ((linea = lector.readLine()) != null) {
+                String[] partes = linea.split(";");
+                clientes.add(new Cliente(partes[0], Boolean.parseBoolean(partes[1])));
+            }
+        } catch (IOException e) {
+            System.out.println("Error al cargar clientes: " + e.getMessage());
+        }
+        return clientes;
+    }
     public static void guardarVuelos(List<Vuelo> vuelos){
         try (PrintWriter escritor = new PrintWriter(new FileWriter("vuelos.txt"))) {
             for (Vuelo v : vuelos) {

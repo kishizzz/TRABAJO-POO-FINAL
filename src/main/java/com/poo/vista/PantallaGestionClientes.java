@@ -2,6 +2,7 @@ package com.poo.vista;
 
 import com.poo.controlador.ControladorAsistente;
 import com.poo.modelo.Cliente;
+import com.poo.modelo.Persistencia;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -51,6 +52,8 @@ public class PantallaGestionClientes {
             controlador.getClientes().add(nuevoCliente); // Se añade a la lista del controlador, que no se borra al cambiar de pantalla
             System.out.println(controlador.getClientes().size());
 
+            Persistencia.guardarClientes(controlador.getClientes()); // <-- NUEVA (movida aquí)
+
             tablaClientes.getItems().setAll(controlador.getClientes());
         });
 
@@ -60,6 +63,7 @@ public class PantallaGestionClientes {
             Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
             if (seleccionado != null) {
                 controlador.eliminarCliente(seleccionado.getNombre());
+                Persistencia.guardarClientes(controlador.getClientes()); // <-- NUEVA
                 tablaClientes.getItems().setAll(controlador.getClientes());
             }
             
@@ -70,6 +74,7 @@ public class PantallaGestionClientes {
             Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
             if (seleccionado != null) {
                 controlador.modificarCliente(seleccionado.getNombre(), checkEmergencia.isSelected());
+                Persistencia.guardarClientes(controlador.getClientes()); // <-- NUEVA
                 tablaClientes.getItems().setAll(controlador.getClientes());
             }
         });
