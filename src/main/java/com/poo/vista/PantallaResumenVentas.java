@@ -7,6 +7,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import java.time.LocalDateTime;
+import java.util.List;
+import com.poo.App;
+import com.poo.modelo.Venta;
+import javafx.scene.control.TextArea;
 
 public class PantallaResumenVentas {
     private VBox root;
@@ -18,6 +23,22 @@ public class PantallaResumenVentas {
         this.controlador = controlador;
 
         Label mensajePrincipal = new Label("Resumen de Ventas.");
+        Button botonVer = new Button("Ver ventas de hoy");
+        TextArea areaResultado = new TextArea();
+        areaResultado.setEditable(false);
+        botonVer.setOnAction(event -> {
+            List<Venta> ventas = App.getControladorGerente().verResumenVentas(LocalDateTime.now());
+            String texto = "";
+            double total = 0;
+            for (Venta v : ventas) {
+                texto = texto + v.getId() + " - " + v.getFecha()
+                + " - " + v.getMedioPago()
+                + " - $" + v.getMonto() + "\n";
+                total = total + v.getMonto();
+            }
+            texto = texto + "\nTotal vendido: $" + total;
+            areaResultado.setText(texto);
+        });
 
         Button botonRetroceder = new Button("Retroceder");
         botonRetroceder.setOnAction(event -> {
@@ -26,7 +47,7 @@ public class PantallaResumenVentas {
         });
 
         root = new VBox(10);
-        root.getChildren().addAll(mensajePrincipal, botonRetroceder);
+        root.getChildren().addAll(mensajePrincipal, botonVer, areaResultado, botonRetroceder);
     }
 
     public VBox getRoot(){
