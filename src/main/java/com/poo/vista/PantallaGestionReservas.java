@@ -175,7 +175,7 @@ public class PantallaGestionReservas {
                     }
                 }
             } else {
-                for (double peso = 0.5; peso < vuelo.calcularCapacidadRestante(); peso += 0.5) {
+                for (double peso = 0.5; peso <= vuelo.calcularCapacidadRestante(); peso += 0.5) {
                     cantidades.add(peso);
                 }
             }

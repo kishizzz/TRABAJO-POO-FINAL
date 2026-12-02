@@ -124,6 +124,7 @@ public static List<Vuelo> cargarVuelos(List<Destino> destinos, List<Avion> avion
                         Encomienda encomienda = new Encomienda(pesoKg, fechaEntrega);
                         encomienda.calcularPrecio(vuelo.getDestino().getPrecioPorKgEncomienda());
                         reserva.setEncomienda(encomienda);
+                        vuelo.agregarPeso(pesoKg);
                     }
                     vuelo.agregarReserva(reserva);
                 }
