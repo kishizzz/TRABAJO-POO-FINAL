@@ -156,5 +156,23 @@ public class ControladorAsistente {
     }
 
     return total;
+
+    
 }
+    public int contarClientesQuePagaron(){
+        List<String> nombres = new ArrayList<>();
+
+        for (Vuelo v : this.vuelos) {
+            for (Reserva r : v.getReservas()) {
+                String nombre = r.getCliente().getNombre();
+                if (r.getTipo().equals("Pasaje")
+                        && r.getEstado().equals("Pagada")
+                        && !nombres.contains(nombre)) {
+                    nombres.add(nombre);
+                }
+            }
+        }
+
+        return nombres.size();
+    }
 }
