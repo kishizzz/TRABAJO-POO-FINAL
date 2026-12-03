@@ -125,15 +125,6 @@ public class ControladorAsistente {
     }
 }
 
-    public void eliminarVuelo(int id){
-    for (int i = 0; i < this.vuelos.size(); i++) {
-        if (this.vuelos.get(i).getId() == id) {
-            this.vuelos.remove(i);
-            return;
-        }
-        }
-    }
-
     public int contarVuelosRealizados(Cliente cliente){
     int total = 0;
 
